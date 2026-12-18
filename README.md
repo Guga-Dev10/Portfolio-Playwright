@@ -8,16 +8,18 @@ Bem-vindo ao meu portfólio de Engenharia de Qualidade (QA) e Automação de Tes
 Demonstrar a aplicação prática de engenharia de software na qualidade, desde a configuração inicial até a implementação de testes resilientes, rápidos e escaláveis.
 
 ## 🛠️ Tecnologias Utilizadas
-- **Linguagem:** TypeScript / Node.js
-- **Framework de Teste:** Playwright
-- **Controle de Versão:** Git / GitHub Actions (CI/CD)
+- **Linguagem:** TypeScript / Node.js (LTS)
+- **Framework de Teste:** Playwright Test (`@playwright/test` 1.62)
+- **Navegadores:** Chromium, Firefox e WebKit
+- **Relatórios:** Playwright HTML Reporter
+- **CI/CD:** GitHub Actions
 
 ## 🧪 Cenários Cobertos
 Os testes são executados contra o site de demonstração [SauceDemo](https://www.saucedemo.com/).
 
 | Arquivo | Cenário |
 |---|---|
-| `tests/login.spec.ts` | Login com sucesso usando credenciais válidas (`standard_user`) validação do redirecionamento para a página de produtos e do título "Products" |
+| `tests/login.spec.ts` | Login com sucesso usando credenciais válidas (`standard_user`), validando o redirecionamento para `/inventory.html` e o título "Products". Escrito no padrão **AAA** (Arrange, Act, Assert) |
 
 ## 📁 Estrutura do Projeto
 ```text
@@ -58,8 +60,14 @@ npm run report
 ## ⚙️ Integração Contínua
 A cada `push` ou `pull request` na branch `main`, o GitHub Actions instala as dependências, executa a suíte de testes e publica o relatório HTML como artefato da execução (retido por 30 dias).
 
-No ambiente de CI, a configuração do Playwright ajusta o comportamento para mais estabilidade:
+Localmente, os testes rodam em paralelo (`fullyParallel`) nos três navegadores. No ambiente de CI, a configuração do Playwright ajusta o comportamento para mais estabilidade:
 - **Retries:** até 2 novas tentativas para testes que falharem
 - **Workers:** execução com 1 worker
 - **Trace:** coletado na primeira nova tentativa, facilitando a depuração de falhas
 - **`test.only` bloqueado:** a build falha se algum teste focado for esquecido no código
+
+## 🗺️ Próximos Passos
+- [ ] Cenários negativos de login (usuário bloqueado, senha inválida, campos vazios)
+- [ ] Padrão **Page Object Model** para separar seletores e ações dos testes
+- [ ] Fluxo de compra completo (carrinho → checkout → confirmação)
+- [ ] Testes de API com o `request` do Playwright
