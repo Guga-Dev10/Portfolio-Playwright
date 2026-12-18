@@ -66,8 +66,48 @@ Localmente, os testes rodam em paralelo (`fullyParallel`) nos três navegadores.
 - **Trace:** coletado na primeira nova tentativa, facilitando a depuração de falhas
 - **`test.only` bloqueado:** a build falha se algum teste focado for esquecido no código
 
-## 🗺️ Próximos Passos
+## 🗺️ Roadmap de Estudos
+Este portfólio evolui em fases. Cada item concluído vira um commit no repositório.
+
+### Fase 1: Fundamentos
+- [x] Primeiro teste E2E de login no padrão AAA, em Chromium, Firefox e WebKit
+- [x] Pipeline de CI com GitHub Actions e relatório HTML
+- [ ] Localizadores semânticos (`getByRole`, `getByLabel`, `getByPlaceholder`)
 - [ ] Cenários negativos de login (usuário bloqueado, senha inválida, campos vazios)
-- [ ] Padrão **Page Object Model** para separar seletores e ações dos testes
+- [ ] Organização com `test.describe`, hooks e tags (`@smoke`) com `--grep`
+- [ ] Ferramentas de depuração: `codegen`, modo `--ui`, `--debug` e Trace Viewer
+
+### Fase 2: Arquitetura e reaproveitamento
+- [ ] Padrão **Page Object Model**
+- [ ] `baseURL` e credenciais fora do código (`.env` + `dotenv`)
+- [ ] Fixtures personalizadas (`test.extend`)
+- [ ] Login reaproveitado entre testes com `storageState` (projeto de *setup*)
+- [ ] Testes *data-driven* com os usuários do SauceDemo
+
+### Fase 3: Fluxos e rede
 - [ ] Fluxo de compra completo (carrinho → checkout → confirmação)
 - [ ] Testes de API com o `request` do Playwright
+- [ ] Mock e interceptação de rede (`page.route`, `waitForResponse`)
+- [ ] Dados criados pela API e validados na interface
+
+### Fase 4: Além do básico
+- [ ] Teste visual (`toHaveScreenshot`)
+- [ ] Acessibilidade com `@axe-core/playwright`
+- [ ] Emulação mobile, geolocalização, fuso horário e modo escuro
+- [ ] Iframes, novas abas, upload/download e alertas do navegador
+
+### Fase 5: Qualidade de engenharia
+- [ ] Mais de um reporter ao mesmo tempo e integração com Allure
+- [ ] CI com `--shard`, testes `@smoke` em PRs e execução diária agendada
+- [ ] Relatório publicado no GitHub Pages
+- [ ] ESLint com `eslint-plugin-playwright`
+
+### Fase 6: Integrações
+- [ ] BDD com `playwright-bdd` (Gherkin)
+- [ ] Playwright MCP: agentes de IA controlando o navegador
+
+## 🧭 Sites de Prática
+- [SauceDemo](https://www.saucedemo.com/): e-commerce de exemplo (alvo atual)
+- [The Internet](https://the-internet.herokuapp.com/): um exemplo de cada situação difícil de automação
+- [Practice Software Testing](https://practicesoftwaretesting.com/): loja completa, com API
+- [TodoMVC (Playwright)](https://demo.playwright.dev/todomvc): demo oficial do Playwright
