@@ -1,8 +1,22 @@
 # 🚀 Portfólio de Automação de Testes - Playwright
 
 [![Playwright Tests](https://github.com/Guga-Dev10/Portfolio-Playwright/actions/workflows/playwright.yml/badge.svg)](https://github.com/Guga-Dev10/Portfolio-Playwright/actions/workflows/playwright.yml)
+![Playwright](https://img.shields.io/badge/Playwright-1.62-2EAD33?logo=playwright&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-LTS-5FA04E?logo=nodedotjs&logoColor=white)
+![Browsers](https://img.shields.io/badge/browsers-Chromium%20%7C%20Firefox%20%7C%20WebKit-informational)
 
-Bem-vindo ao meu portfólio de Engenharia de Qualidade (QA) e Automação de Testes. Este repositório foi construído com foco em arquitetura moderna e testes ponta-a-ponta (E2E) de alta performance utilizando o ecossistema Playwright e TypeScript.
+Portfólio de Engenharia de Qualidade (QA) e Automação de Testes, focado em testes ponta a ponta (E2E) com **Playwright** e **TypeScript**: do primeiro teste até uma arquitetura completa, evoluindo em fases documentadas no [roadmap](#️-roadmap-de-estudos).
+
+## 📑 Sumário
+- [Objetivo](#-objetivo)
+- [Tecnologias](#️-tecnologias-utilizadas)
+- [Cenários cobertos](#-cenários-cobertos)
+- [Estrutura do projeto](#-estrutura-do-projeto)
+- [Como executar](#️-como-executar)
+- [Integração contínua](#️-integração-contínua)
+- [Roadmap de estudos](#️-roadmap-de-estudos)
+- [Sites de prática](#-sites-de-prática)
 
 ## 🎯 Objetivo
 Demonstrar a aplicação prática de engenharia de software na qualidade, desde a configuração inicial até a implementação de testes resilientes, rápidos e escaláveis.
@@ -17,9 +31,11 @@ Demonstrar a aplicação prática de engenharia de software na qualidade, desde 
 ## 🧪 Cenários Cobertos
 Os testes são executados contra o site de demonstração [SauceDemo](https://www.saucedemo.com/).
 
-| Arquivo | Cenário |
-|---|---|
-| `tests/login.spec.ts` | Login com sucesso usando credenciais válidas (`standard_user`), validando o redirecionamento para `/inventory.html` e o título "Products". Escrito no padrão **AAA** (Arrange, Act, Assert) |
+| Arquivo | Cenário | Validações |
+|---|---|---|
+| `tests/login.spec.ts` | Login com sucesso usando credenciais válidas (`standard_user`) | Redirecionamento para `/inventory.html` e título "Products" visível |
+
+Os testes seguem o padrão **AAA** (Arrange, Act, Assert) e usam os atributos `data-test` do site como localizadores, que são mais estáveis que classes CSS. Cada teste roda nos 3 navegadores configurados.
 
 ## 📁 Estrutura do Projeto
 ```text
@@ -55,6 +71,24 @@ npm run test:headed
 
 # Abrir o relatório HTML da última execução
 npm run report
+```
+
+| Script npm | Comando | Para que serve |
+|---|---|---|
+| `npm test` | `playwright test` | Roda a suíte completa em modo headless |
+| `npm run test:headed` | `playwright test --headed` | Roda mostrando o navegador |
+| `npm run report` | `playwright show-report` | Abre o relatório HTML |
+
+**Dicas úteis:**
+```bash
+# Rodar em um navegador só
+npx playwright test --project=chromium
+
+# Rodar um arquivo específico
+npx playwright test tests/login.spec.ts
+
+# Modo interativo (UI Mode), ótimo para depurar
+npx playwright test --ui
 ```
 
 ## ⚙️ Integração Contínua
@@ -111,3 +145,6 @@ Este portfólio evolui em fases. Cada item concluído vira um commit no reposit�
 - [The Internet](https://the-internet.herokuapp.com/): um exemplo de cada situação difícil de automação
 - [Practice Software Testing](https://practicesoftwaretesting.com/): loja completa, com API
 - [TodoMVC (Playwright)](https://demo.playwright.dev/todomvc): demo oficial do Playwright
+
+---
+*Desenvolvido e mantido por Gustavo Pereira de Moraes Souza.*
